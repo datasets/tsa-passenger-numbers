@@ -338,7 +338,7 @@
                 "filter": "datum.day == '2020-04-18'"
               },
               {
-                "calculate": "'Week to 18 April 2020: 120,000 a day'",
+                "calculate": "'Week to 18 April: 120,000'",
                 "as": "lab"
               }
             ],
