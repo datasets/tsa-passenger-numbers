@@ -4,4 +4,4 @@ Tables from the Transportation Security Administration's page "TSA checkpoint tr
 
 Licence: a work of the US federal government, which has no copyright in the United States (17 U.S.C. 105; https://www.usa.gov/government-copyright). The page itself states no terms.
 
-Changes made: years joined, dates rewritten, seven-day average and yearly totals worked out by us. No daily figure altered.
+Changes made: years joined, dates rewritten, seven-day average and yearly totals worked out by us. No daily figure altered. These files are a snapshot from 26 December 2026; the scheduled job updates `data/` only.

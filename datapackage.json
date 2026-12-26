@@ -108,7 +108,7 @@
           {
             "name": "passengers_to_same_date",
             "type": "integer",
-            "description": "People screened from 1 January to the same day of the year as the latest day in the data. Use this to compare the current year with earlier ones."
+            "description": "People screened from 1 January to the same day of the year as the latest day in the data. Use this to compare the current year with earlier ones. Leap years (2020, 2024) include 29 February, so they have one more day."
           }
         ]
       }
@@ -117,8 +117,8 @@
   "views": [
     {
       "name": "by-year",
-      "title": "US air travel fell in 2026, for the first time since 2020",
-      "description": "Million people screened a day at US airports, on average, each year. Up to 25 December 2026 the total was 882 million, 1% fewer than in the same part of 2025, too far behind to catch up in six days. Every month from May to October was below the year before, and August was 4% down.",
+      "title": "Fewer people went through US airport security in 2026, the first fall since 2020",
+      "description": "Million people screened a day at US airports, on average, each year. Up to 25 December 2026 the total was 882 million, 1% fewer than in the same part of 2025, too far behind to catch up in six days. Every month from May to October was below the year before, and August was 4% down. November was 1% up, and December to the 25th 5% down.",
       "resources": [
         "yearly"
       ],
@@ -248,7 +248,7 @@
     },
     {
       "name": "daily",
-      "title": "In April 2020 US airports screened 120,000 people a day. In December 2026 it was 2.5 million",
+      "title": "In mid-April 2020 US airports screened just 120,000 people a day, down from 2 million at the start of March",
       "description": "People screened a day at US airports, averaged over seven days. The busiest day on record was Sunday 30 November 2025, after Thanksgiving, with 3.1 million. The quietest was Tuesday 14 April 2020, with 113,000.",
       "resources": [
         "daily"
@@ -338,7 +338,7 @@
                 "filter": "datum.day == '2020-04-18'"
               },
               {
-                "calculate": "'April 2020: 120,000 a day'",
+                "calculate": "'Week to 18 April 2020: 120,000 a day'",
                 "as": "lab"
               }
             ],
