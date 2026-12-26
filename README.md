@@ -1,4 +1,4 @@
-Fewer people are flying from American airports. From 1 January to 25 December 2026 security staff screened 882 million passengers, 8.5 million fewer than in the same part of 2025. Unless the last six days break every record, 2026 will be the first year to fall since 2020. This dataset has the number of people screened at US airport checkpoints for every day since January 2019, from the Transportation Security Administration (TSA).
+Fewer people are flying from American airports. From 1 January to 25 December 2026 security staff screened 882 million passengers, 8.5 million fewer than in the same part of 2025. That is too far behind to catch up in six days, so 2026 is the first year to fall since 2020. This dataset has the number of people screened at US airport checkpoints for every day since January 2019, from the Transportation Security Administration (TSA).
 
 ## What stands out
 

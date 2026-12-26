@@ -1,7 +1,7 @@
 {
   "name": "tsa-passenger-numbers",
   "title": "TSA Passenger Numbers by Day",
-  "description": "US airports screened 882 million passengers in 2026 up to 25 December, 8.5 million fewer than a year before: the first fall since 2020. Passengers at US airport checkpoints, every day since 2019.",
+  "description": "US airports screened 882 million passengers in 2026 up to 25 December, 8.5 million fewer than the year before: the first fall since 2020. Passengers at US airport checkpoints, every day since 2019.",
   "keywords": [
     "TSA passenger numbers",
     "TSA checkpoint travel numbers",
@@ -116,9 +116,9 @@
   ],
   "views": [
     {
-      "name": "year-to-date",
-      "title": "US air travel is heading for its first yearly fall since 2020",
-      "description": "Million people screened at US airports from 1 January to the same date each year, the latest day in the data. Up to 25 December 2026 it was 882 million, 1% fewer than in 2025. Every month from May to October was below the year before, and August was 4% down.",
+      "name": "by-year",
+      "title": "US air travel fell in 2026, for the first time since 2020",
+      "description": "Million people screened a day at US airports, on average, each year. Up to 25 December 2026 the total was 882 million, 1% fewer than in the same part of 2025, too far behind to catch up in six days. Every month from May to October was below the year before, and August was 4% down.",
       "resources": [
         "yearly"
       ],
@@ -132,7 +132,10 @@
             "as": "yr"
           },
           {
-            "calculate": "toNumber(datum.passengers_to_same_date)/1e6",
+            "filter": "datum.yr <= 2026"
+          },
+          {
+            "calculate": "toNumber(datum.average_per_day)/1e6",
             "as": "v"
           },
           {
@@ -145,7 +148,7 @@
             ]
           },
           {
-            "calculate": "format(datum.v,'.0f')",
+            "calculate": "format(datum.v,'.2f')",
             "as": "t"
           }
         ],
@@ -174,7 +177,10 @@
                 "type": "quantitative",
                 "axis": null,
                 "scale": {
-                  "domainMin": 0
+                  "domain": [
+                    0,
+                    2.8
+                  ]
                 }
               },
               "color": {
@@ -194,8 +200,8 @@
                 {
                   "field": "v",
                   "type": "quantitative",
-                  "title": "Million passengers to the same date",
-                  "format": ".1f"
+                  "title": "Million passengers a day",
+                  "format": ".2f"
                 }
               ]
             }
@@ -225,7 +231,10 @@
                 "type": "quantitative",
                 "axis": null,
                 "scale": {
-                  "domainMin": 0
+                  "domain": [
+                    0,
+                    2.8
+                  ]
                 }
               },
               "text": {
