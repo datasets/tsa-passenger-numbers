@@ -1,0 +1,381 @@
+{
+  "name": "tsa-passenger-numbers",
+  "title": "TSA Passenger Numbers by Day",
+  "description": "US airports screened 882 million passengers in 2026 up to 25 December, 8.5 million fewer than a year before: the first fall since 2020. Passengers at US airport checkpoints, every day since 2019.",
+  "keywords": [
+    "TSA passenger numbers",
+    "TSA checkpoint travel numbers",
+    "TSA throughput data",
+    "US air travel by day",
+    "busiest travel days",
+    "airport passengers daily",
+    "Thanksgiving air travel"
+  ],
+  "licenses": [
+    {
+      "name": "US-PD",
+      "title": "Public domain (US government)",
+      "path": "https://www.usa.gov/government-copyright"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Transportation Security Administration: TSA checkpoint travel numbers",
+      "path": "https://www.tsa.gov/travel/passenger-volumes"
+    }
+  ],
+  "upkeep": {
+    "mode": "living",
+    "refresh": "daily",
+    "maxLagDays": 14,
+    "workflow": ".github/workflows/update.yml",
+    "gate": {
+      "resources": {
+        "daily": {
+          "key": "date",
+          "dateField": "date",
+          "maxKeyLoss": 0
+        },
+        "yearly": {
+          "key": "year",
+          "maxKeyLoss": 0
+        }
+      }
+    }
+  },
+  "status": "monitored",
+  "resources": [
+    {
+      "name": "daily",
+      "path": "data/daily.csv",
+      "title": "Passengers screened at US airports, by day",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "date"
+        ],
+        "fields": [
+          {
+            "name": "date",
+            "type": "date",
+            "description": "Day."
+          },
+          {
+            "name": "passengers",
+            "type": "integer",
+            "description": "People screened at TSA airport checkpoints that day."
+          },
+          {
+            "name": "seven_day_average",
+            "type": "integer",
+            "description": "Average of that day and the six before it. Worked out by us."
+          }
+        ]
+      }
+    },
+    {
+      "name": "yearly",
+      "path": "data/yearly.csv",
+      "title": "Passengers screened at US airports, by year",
+      "mediatype": "text/csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "year",
+            "type": "year",
+            "description": "Calendar year. The latest is not complete until its last day is in."
+          },
+          {
+            "name": "passengers",
+            "type": "integer",
+            "description": "People screened in the year, up to the latest day."
+          },
+          {
+            "name": "days",
+            "type": "integer",
+            "description": "Days counted."
+          },
+          {
+            "name": "average_per_day",
+            "type": "integer",
+            "description": "Passengers divided by days."
+          },
+          {
+            "name": "passengers_to_same_date",
+            "type": "integer",
+            "description": "People screened from 1 January to the same day of the year as the latest day in the data. Use this to compare the current year with earlier ones."
+          }
+        ]
+      }
+    }
+  ],
+  "views": [
+    {
+      "name": "year-to-date",
+      "title": "US air travel is heading for its first yearly fall since 2020",
+      "description": "Million people screened at US airports from 1 January to the same date each year, the latest day in the data. Up to 25 December 2026 it was 882 million, 1% fewer than in 2025. Every month from May to October was below the year before, and August was 4% down.",
+      "resources": [
+        "yearly"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 300,
+        "transform": [
+          {
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
+            "as": "yr"
+          },
+          {
+            "calculate": "toNumber(datum.passengers_to_same_date)/1e6",
+            "as": "v"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "yr",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "calculate": "format(datum.v,'.0f')",
+            "as": "t"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "bar",
+              "width": {
+                "band": 0.75
+              }
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "ordinal",
+                "axis": {
+                  "title": "",
+                  "labelAngle": 0,
+                  "ticks": false,
+                  "domain": false,
+                  "format": "d"
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domainMin": 0
+                }
+              },
+              "color": {
+                "condition": {
+                  "test": "datum.yr == datum.last",
+                  "value": "#111827"
+                },
+                "value": "#8b929d"
+              },
+              "tooltip": [
+                {
+                  "field": "yr",
+                  "type": "quantitative",
+                  "title": "Year",
+                  "format": "d"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Million passengers to the same date",
+                  "format": ".1f"
+                }
+              ]
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "dy": -9,
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "yr",
+                "type": "ordinal",
+                "axis": {
+                  "title": "",
+                  "labelAngle": 0,
+                  "ticks": false,
+                  "domain": false,
+                  "format": "d"
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": null,
+                "scale": {
+                  "domainMin": 0
+                }
+              },
+              "text": {
+                "field": "t",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "daily",
+      "title": "In April 2020 US airports screened 120,000 people a day. In December 2026 it was 2.5 million",
+      "description": "People screened a day at US airports, averaged over seven days. The busiest day on record was Sunday 30 November 2025, after Thanksgiving, with 3.1 million. The quietest was Tuesday 14 April 2020, with 113,000.",
+      "resources": [
+        "daily"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "width": "container",
+        "height": 320,
+        "transform": [
+          {
+            "calculate": "isDate(datum.date) ? datum.date : toDate(datum.date + 'T00:00:00Z')",
+            "as": "d"
+          },
+          {
+            "calculate": "utcFormat(datum.d, '%Y-%m-%d')",
+            "as": "day"
+          },
+          {
+            "joinaggregate": [
+              {
+                "op": "max",
+                "field": "day",
+                "as": "last"
+              }
+            ]
+          },
+          {
+            "filter": "isValid(datum.seven_day_average) && datum.seven_day_average !== ''"
+          },
+          {
+            "calculate": "toNumber(datum.seven_day_average)/1e6",
+            "as": "v"
+          }
+        ],
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 1.8,
+              "color": "#111827"
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 7,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million passengers a day, seven-day average",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    3.3
+                  ],
+                  "nice": false
+                }
+              },
+              "tooltip": [
+                {
+                  "field": "d",
+                  "type": "temporal",
+                  "title": "Seven days to",
+                  "format": "%-d %b %Y"
+                },
+                {
+                  "field": "v",
+                  "type": "quantitative",
+                  "title": "Million a day",
+                  "format": ".2f"
+                }
+              ]
+            }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.day == '2020-04-18'"
+              },
+              {
+                "calculate": "'April 2020: 120,000 a day'",
+                "as": "lab"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "fontSize": 13,
+              "fontWeight": 600,
+              "color": "#111827",
+              "align": "left",
+              "dx": 12,
+              "dy": 0
+            },
+            "encoding": {
+              "x": {
+                "field": "d",
+                "type": "temporal",
+                "axis": {
+                  "title": "",
+                  "format": "%Y",
+                  "tickCount": 7,
+                  "grid": false
+                }
+              },
+              "y": {
+                "field": "v",
+                "type": "quantitative",
+                "axis": {
+                  "title": "Million passengers a day, seven-day average",
+                  "tickCount": 6
+                },
+                "scale": {
+                  "domain": [
+                    0,
+                    3.3
+                  ],
+                  "nice": false
+                }
+              },
+              "text": {
+                "field": "lab",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}
